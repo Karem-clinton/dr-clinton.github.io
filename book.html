@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Booking | Dr. Clinton</title>
+</head>
+<body style="margin: 0; font-family: 'Inter', sans-serif; background-color: #f0f4f8; color: #1a202c; padding-bottom: 50px;">
+
+    <div style="background: #002d62; padding: 20px 10%; text-align: center; color: white;">
+        <h1 style="margin: 0; font-size: 1.8rem; letter-spacing: 1px;">DR. CLINTON <span style="font-weight: 300; color: #00a8ff;">MEDICAL</span></h1>
+        <p style="margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.8;">Global Healthcare Consultation Portal</p>
+    </div>
+
+    <div style="max-width: 600px; margin: 40px auto; background: white; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #e2e8f0;">
+        
+        <div style="background: #00a8ff; padding: 20px; color: white; text-align: center;">
+            <h2 style="margin: 0; font-size: 1.2rem;">PATIENT REGISTRATION & PAYMENT</h2>
+        </div>
+
+        <form id="bookingForm" style="padding: 30px;">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #002d62;">Full Name</label>
+                <input type="text" id="fullname" required placeholder="John Doe" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #002d62;">Email Address</label>
+                <input type="email" id="email" required placeholder="john@example.com" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #002d62;">Phone Number</label>
+                <input type="tel" id="phone" required placeholder="+234..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #002d62;">Medical Issue / Request</label>
+                <textarea id="message" rows="4" required placeholder="Briefly describe what you want to consult Dr. Clinton about..." style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem; resize: vertical;"></textarea>
+            </div>
+
+            <div style="margin-bottom: 30px; background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px dashed #00a8ff;">
+                <label style="display: block; font-weight: 700; margin-bottom: 8px; color: #002d62;">Consultation Fee Amount (USD)</label>
+                <div style="position: relative;">
+                    <span style="position: absolute; left: 12px; top: 12px; font-weight: bold; color: #64748b;">$</span>
+                    <input type="number" id="amount" required placeholder="0.00" style="width: 100%; padding: 12px 12px 12px 30px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 1rem; font-weight: bold; color: #27ae60;">
+                </div>
+                <p style="font-size: 0.75rem; color: #64748b; margin-top: 8px;">Note: Payment confirmation will be verified via WhatsApp.</p>
+            </div>
+
+            <button type="button" onclick="sendToWhatsApp()" style="width: 100%; background: #25D366; color: white; border: none; padding: 16px; border-radius: 6px; font-size: 1.1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                SUBMIT & PAY VIA WHATSAPP
+            </button>
+        </form>
+    </div>
+
+    <div style="text-align: center; font-size: 0.85rem; color: #64748b;">
+        <p>Secure Medical Transmission &copy; 2026 Dr. Clinton Group</p>
+    </div>
+
+    <script>
+        function sendToWhatsApp() {
+            // Get values from form
+            const name = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const msg = document.getElementById('message').value;
+            const amount = document.getElementById('amount').value;
+
+            // Simple validation
+            if(!name || !email || !msg || !amount) {
+                alert("Please fill in all details and the payment amount.");
+                return;
+            }
+
+            // Your WhatsApp Number (International Format)
+            const whatsappNumber = "2348065447560";
+
+            // Prepare the message (using %0A for new lines)
+            const text = "⭐ *NEW APPOINTMENT REQUEST* ⭐%0A%0A" +
+                         "*Patient Name:* " + name + "%0A" +
+                         "*Email:* " + email + "%0A" +
+                         "*Phone:* " + phone + "%0A" +
+                         "*Medical Request:* " + msg + "%0A%0A" +
+                         "💰 *AMOUNT TO PAY:* $" + amount + "%0A%0A" +
+                         "Please confirm receipt of this booking.";
+
+            // Redirect to WhatsApp
+            window.location.href = "https://api.whatsapp.com/send?phone=" + whatsappNumber + "&text=" + text;
+        }
+    </script>
+
+</body>
+</html>

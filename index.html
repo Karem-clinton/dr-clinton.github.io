@@ -9,25 +9,39 @@
             0% { transform: translateX(0); }
             100% { transform: translateX(calc(-300px * 5)); }
         }
-        @keyframes pulse {
-            0% { opacity: 0.5; }
-            50% { opacity: 1; }
-            100% { opacity: 0.5; }
+        /* Style for the button to ensure it looks professional */
+        .book-btn {
+            background-color: #00a8ff; 
+            color: white; 
+            border: none; 
+            padding: 12px 25px; 
+            border-radius: 4px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            font-family: inherit; 
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+        .book-btn:hover {
+            background-color: #0086cc;
         }
     </style>
 </head>
 <body style="margin: 0; font-family: 'Inter', -apple-system, sans-serif; color: #1a202c; background-color: #ffffff; overflow-x: hidden;">
 
     <!-- Header with Doctor Name -->
-    <header style="background: #002d62; color: white; padding: 25px 10%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+    <header style="background: #002d62; color: white; padding: 20px 10%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
         <div style="display: flex; align-items: center; gap: 15px;">
             <div style="width: 45px; height: 45px; background: #00a8ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.2rem;">C</div>
             <h1 style="margin: 0; font-size: 1.5rem; letter-spacing: 1px; font-weight: 800;">DR. CLINTON <span style="font-weight: 300; color: #00a8ff;">MEDICAL</span></h1>
         </div>
-        <nav style="display: flex; gap: 25px; font-size: 0.9rem; font-weight: 600;">
+        <nav style="display: flex; gap: 25px; align-items: center; font-size: 0.9rem; font-weight: 600;">
             <span style="cursor: pointer; color: #00a8ff;">INTERNATIONAL CARE</span>
             <span style="cursor: pointer;">PATIENT PORTAL</span>
-            <span style="cursor: pointer; background: #00a8ff; padding: 8px 18px; border-radius: 4px;">BOOK NOW</span>
+            
+            <!-- Link acting as a Button to book.html -->
+            <a href="book.html" class="book-btn">BOOK Dr Clinton NOW</a>
         </nav>
     </header>
 
@@ -40,7 +54,7 @@
             <span style="margin-right: 50px;"><span style="color: #27ae60;">●</span> SUCCESSFUL PAYMENT: ¥50,000 from Tokyo, Japan</span>
             <span style="margin-right: 50px;"><span style="color: #27ae60;">●</span> SUCCESSFUL PAYMENT: $310.00 from Sydney, Australia</span>
             <span style="margin-right: 50px;"><span style="color: #27ae60;">●</span> SUCCESSFUL PAYMENT: ₦250,000 from Lagos, Nigeria</span>
-            <!-- Duplicate for infinite loop effect -->
+            <!-- Duplicates for scrolling effect -->
             <span style="margin-right: 50px;"><span style="color: #27ae60;">●</span> SUCCESSFUL PAYMENT: $450.00 from London, UK</span>
             <span style="margin-right: 50px;"><span style="color: #27ae60;">●</span> SUCCESSFUL PAYMENT: €1,200.00 from Berlin, Germany</span>
         </div>
@@ -49,13 +63,12 @@
     <!-- Infinite Image Slider -->
     <section style="background: #000; padding: 40px 0; overflow: hidden; position: relative;">
         <div style="display: flex; width: calc(300px * 10); animation: scroll 25s linear infinite;">
-            <!-- Doctor Images from Unsplash -->
             <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
             <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
             <img src="https://images.unsplash.com/photo-1559839734-2b71f153678f?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
             <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
             <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
-            <!-- Repeat for Seamless Loop -->
+            <!-- Loop Duplicate -->
             <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
             <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
             <img src="https://images.unsplash.com/photo-1559839734-2b71f153678f?auto=format&fit=crop&w=300&q=80" style="width: 300px; height: 400px; object-fit: cover; padding: 0 10px;">
@@ -65,14 +78,13 @@
     </section>
 
     <!-- Testimonials Grid -->
-    <section style="padding: 100px 10%; background-color: #f8fafc;">
+    <section id="testimonials" style="padding: 100px 10%; background-color: #f8fafc;">
         <div style="text-align: center; margin-bottom: 60px;">
             <h2 style="font-size: 2.5rem; color: #002d62;">Patient Success Stories</h2>
-            <p style="color: #64748b;">Trust built through excellence and recovery.</p>
+            <p style="color: #64748b;">Verified experiences from our global patients.</p>
         </div>
-
         <div id="testimonial-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
-            <!-- JavaScript will inject 15 testimonials here -->
+            <!-- JS Injection -->
         </div>
     </section>
 
@@ -101,11 +113,9 @@
         ];
 
         const container = document.getElementById('testimonial-container');
-
         testimonies.forEach(t => {
             const card = document.createElement('div');
             card.style.cssText = "background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 5px solid #00a8ff;";
-            
             card.innerHTML = `
                 <div style="color: #f1c40f; margin-bottom: 15px;">★★★★★</div>
                 <p style="font-style: italic; color: #4a5568; margin-bottom: 20px;">"${t.text}"</p>
